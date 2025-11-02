@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: clinic
+      POSTGRES_PASSWORD: clinicpw
+      POSTGRES_DB: clinica
+    ports:
+      - "5433:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  backend:
+    build: ./backend
+    environment:
+      - NODE_ENV=development
+      - DB_HOST=db
+      - DB_USER=clinic
+      - DB_PASS=clinicpw
+      - DB_NAME=clinica
+      - DB_PORT=5432
+      - JWT_SECRET=supersecret
+      - JWT_EXPIRES=2h
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    volumes:
+      - ./backend:/app
+
+volumes:
+  dbdata:

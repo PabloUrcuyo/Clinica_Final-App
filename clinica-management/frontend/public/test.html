@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Clínica</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        h1 { font-size: 2.5em; margin-bottom: 20px; }
+        p { font-size: 1.2em; margin-bottom: 15px; }
+        .status { 
+            background: rgba(46,204,113,0.3);
+            padding: 10px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 Clínica Management</h1>
+        <div class="status">
+            <h2>✅ Sistema Funcionando</h2>
+        </div>
+        <p>🎉 ¡El servidor frontend está corriendo correctamente!</p>
+        <p>📅 Fecha: <span id="fecha"></span></p>
+        <p>🕒 Hora: <span id="hora"></span></p>
+        <p>🌐 URL: <span id="url"></span></p>
+        
+        <div style="margin-top: 30px; padding: 20px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+            <h3>Estado de los Servicios:</h3>
+            <p>🟢 Frontend: Activo</p>
+            <p>🟢 Backend: http://localhost:3000</p>
+            <p>🟢 Base de Datos: PostgreSQL</p>
+        </div>
+        
+        <button onclick="window.location.reload()" 
+                style="background: #3498db; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; margin-top: 20px; font-size: 16px;">
+            🔄 Actualizar
+        </button>
+    </div>
+    
+    <script>
+        document.getElementById('fecha').textContent = new Date().toLocaleDateString('es-ES');
+        document.getElementById('hora').textContent = new Date().toLocaleTimeString('es-ES');
+        document.getElementById('url').textContent = window.location.href;
+        
+        // Actualizar hora cada segundo
+        setInterval(() => {
+            document.getElementById('hora').textContent = new Date().toLocaleTimeString('es-ES');
+        }, 1000);
+    </script>
+</body>
+</html>
